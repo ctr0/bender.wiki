@@ -43,8 +43,8 @@ You can write a visitor like:
         }
     }
 
-Note that method parameters are annotated relative to the method target property.    
-Visitors can be stacked to accept the method target property simply returning a new visitor in that method.
+Note that method parameters are annotated relative to the method target property.     
+Visitors can be stacked to accept the method target property simply returning a new visitor in that method. If this property is a primitive array or an instance of `Iterable` interface, each object will accept the new visitor instance.
 
 
 #### **Bender XML**
