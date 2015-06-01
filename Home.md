@@ -42,4 +42,9 @@ You can write a visitor like:
             // Do something...
         }
     }
+
+Note that method parameters are annotated relative to the method target property.    
+Visitors can be stacked to accept the method target property simply returning a new visitor in that method.
+
+
 #### **Bender XML**
