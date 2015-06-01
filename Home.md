@@ -23,12 +23,23 @@ For the following Java bean:
 
 You can write a visitor like:
 
-    public class PersonVisitor {
+    public class PersonVisitor implements BenderVisitor {
 
         @Bender("this")
         public void visitPerson(@Bender("name") String name, @Bender("this.age") int age) {
             // Do something...
         }
 
+        @Bender("this.parents")
+        public PersonVisitor visitParents(@Bender("length") int parentsLength) {
+            if (parentsLength > 0) {
+                  return new PersonVisitor();
+            }
+            return null;
+        }
+
+        public void visitEnd() {
+            // Do something...
+        }
     }
 #### **Bender XML**
